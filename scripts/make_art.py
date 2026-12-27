@@ -94,3 +94,56 @@ a = ''
 for i, g in enumerate(('#dcdcdc', '#b0b0b0', '#6e6e6e', INK)): a += bubble(278 - i * 58, 28 + i * 8, 246 - i * 10, 146 - i * 11, PAPER, g)
 a += bubble(34, 66, 216, 92, RED, RED) + ''.join(rect(86 + i * 45, 101, 22, 22, PAPER) for i in range(3))
 card('echo.svg', 'Echo', a, False)
+
+a = rect(196, 24, 164, 178, 'none', INK, 5) + rect(218, 46, 120, 30, INK)
+for i, wd in enumerate((66, 80, 54)):
+    a += rect(218, 94 + i * 34, wd, 14, '#cfcfcf') + tick(324, 101 + i * 34, 11, RED)
+card('readme.svg', 'This README', a, False)
+
+# ---------- experience icons ----------
+def icon(name, title, dark, art):
+    save(name, 160, 160, rect(0, 0, 160, 160, INK if dark else PAPER) + art + rect(2, 2, 156, 156, 'none', DIM if dark else INK), title)
+def phone_at(x, y, w, h, bad, line):
+    body = rect(x, y, w, h, RED if bad else 'none', RED if bad else line, 6) + rect(x + w / 2 - 6, y + 10, 12, 5, PAPER if bad else line)
+    return body + (cross(x + w / 2, y + h / 2 + 4, 10) if bad else tick(x + w / 2, y + h / 2 + 4, 9, line))
+a = ''
+for i, wd in enumerate((74, 92, 56)):
+    y = 32 + i * 36; bad = i == 2
+    a += rect(24, y, wd, 24, RED if bad else INK) + (f'<path d="M124 {y+5}l14 14m0 -14l-14 14" fill="none" stroke="{RED}" stroke-width="7"/>' if bad else tick(131, y + 12, 10, INK))
+icon('icon-frameworks.svg', 'Test results', False, a)
+icon('icon-devices.svg', 'Phone rack', True, ''.join(phone_at(22 + i * 42, 40, 32, 80, i == 1, PAPER) for i in range(3)))
+icon('icon-load.svg', 'Load spike', True, ''.join(rect(24 + i * 23, 132 - h, 16, h, RED if i == 3 else PAPER) for i, h in enumerate((28, 44, 70, 104, 52))))
+a = ''.join(rect(34 + c * 34, 34 + r * 34, 24, 24, RED if (r, c) == (1, 1) else '#cfcfcf') for r in range(3) for c in range(3))
+icon('icon-triage.svg', 'One failure singled out', False, a + f'<path d="M58 74V58H74M86 58H102V74M102 86V102H86M74 102H58V86" fill="none" stroke="{INK}" stroke-width="6"/>')
+
+a = f'<path d="M30 112V84H48V62H66V44H100V62H118V78H132V112z" fill="none" stroke="{PAPER}" stroke-width="7"/>' + rect(72, 80, 18, 18, RED)
+icon('icon-cloud.svg', 'Cloud', True, a)
+a = f'<path d="M80 36L142 66L80 96L18 66z" fill="{INK}"/><path d="M46 90V116H114V90" fill="none" stroke="{INK}" stroke-width="9"/><path d="M130 70V108" stroke="{RED}" stroke-width="7"/>' + rect(122, 106, 16, 20, RED)
+icon('icon-degree.svg', 'Graduation cap', False, a)
+
+# ---------- link tiles: two halves that sit edge to edge, like the hero ----------
+LW, LH, FLAG = 846, 250, '#d62828'
+def tile(name, label, sub, bg, art, css, edge):
+    motion = f'<style>@media (prefers-reduced-motion:no-preference){{{css}}}</style>'
+    save(name, LW, LH, rect(0, 0, LW, LH, bg) + art + text(label, 70, 128, 88, PAPER, 800, -.035) + text(sub, 74, 186, 33, PAPER, 500, -.005)
+         + rect(2, 2, LW - 4, LH - 4, 'none', edge), label, motion)
+# a browser window whose pages scroll past, one full screen at a time
+bx, by, bw, bh = 536, 45, 240, 160; ph = bh - 32
+def screen(i, body): return f'<g transform="translate({bx} {by+32+i*ph})">{body}</g>'
+one = rect(22, 28, 120, 22, INK) + rect(22, 60, 84, 22, INK) + rect(168, 28, 50, 72, FLAG)
+two = ''.join(rect(22 + i * 34, 34, 24, 58, FLAG if i == 3 else INK) for i in range(6))
+three = rect(22, 28, 74, 72, INK) + ''.join(rect(114, 30 + i * 26, 104 - i * 22, 14, FLAG if i == 1 else INK) for i in range(3))
+pages = ''.join(screen(i, b) for i, b in enumerate((one, two, three, one)))
+a = f'<clipPath id="v"><path d="M{bx} {by+32}h{bw}v{ph}h-{bw}z"/></clipPath>' + rect(bx, by, bw, bh, PAPER) + f'<g clip-path="url(#v)"><g class="s">{pages}</g></g>'
+a += rect(bx, by, bw, 32, INK) + ''.join(rect(bx + 12 + i * 18, by + 11, 10, 10, PAPER) for i in range(3)) + rect(bx, by, bw, bh, 'none', INK, 5)
+css = f'@keyframes s{{0%,24%{{transform:none}}33%,57%{{transform:translateY(-{ph}px)}}66%,90%{{transform:translateY(-{2*ph}px)}}100%{{transform:translateY(-{3*ph}px)}}}}.s{{animation:s 9s cubic-bezier(.7,0,.2,1) infinite}}'
+tile('link-portfolio.svg', 'Portfolio', 'bright04.dpdns.org', FLAG, a, css, FLAG)
+# one red person in a network; the connections light up in turn
+hub = (656, 125); nodes = ((556, 62), (662, 44), (756, 78), (744, 184), (640, 206), (548, 174))
+a, css = '', '@keyframes n{0%,60%,100%{fill:#111111}8%,45%{fill:#ffffff}}@keyframes l{0%,60%,100%{stroke:#5a5a5a}8%,45%{stroke:#ffffff}}'
+for i, (x, y) in enumerate(nodes):
+    a += f'<path class="l d{i}" d="M{hub[0]} {hub[1]}L{x} {y}" stroke="{PAPER}" stroke-width="4"/>'
+for i, (x, y) in enumerate(nodes): a += rect(x - 17, y - 17, 34, 34, PAPER if i % 2 == 0 else INK, PAPER, 5, f'class="n d{i}"')
+a += rect(hub[0] - 31, hub[1] - 31, 62, 62, RED)
+css += '.n{animation:n 5s linear infinite}.l{animation:l 5s linear infinite}' + ''.join(f'.d{i}{{animation-delay:{i*.55:.2f}s}}' for i in range(6))
+tile('link-linkedin.svg', 'LinkedIn', 'Nguyen Nhat Quang', INK, a, css, DIM)

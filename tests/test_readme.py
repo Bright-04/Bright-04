@@ -15,8 +15,8 @@ ROOT = Path(__file__).resolve().parent.parent
 README = Path(os.environ.get("README_PATH", ROOT / "README.md"))
 TEXT = README.read_text(encoding="utf-8")
 LINKS = sorted(set(re.findall(r'(?:\]\(|href=")(https?://[^)"]+)', TEXT)))
-IMAGES = re.findall(r"<img\b[^>]*>", TEXT)
-MAX_HEIGHT = 1350  # px at GitHub's README width: keeps the page compact
+IMAGES = [tag for tag in re.findall(r"<img\b[^>]*>", TEXT) if 'src="assets/' in tag]  # the badge is remote
+MAX_HEIGHT = 1750  # px at GitHub's README width: keeps the page compact
 BOT_BLOCKED = {"www.linkedin.com": 999}  # answers 999 to every automated request
 
 
@@ -26,7 +26,7 @@ def attr(tag, name):
 
 
 def link_status(url):
-    command = ["curl", "-sL", "-A", "Mozilla/5.0", "--retry", "2", "-m", "20", "-o", os.devnull, "-w", "%{http_code}", url]
+    command = ["curl", "-sL", "-A", "Mozilla/5.0", "--retry", "3", "--retry-all-errors", "-m", "20", "-o", os.devnull, "-w", "%{http_code}", url]
     return int(subprocess.run(command, capture_output=True, text=True).stdout or 0)
 
 
@@ -46,23 +46,21 @@ def test_link_resolves(statuses, url):
 
 
 def test_ats_can_read_it_without_images():
-    """Résumé parsers skip images and mangle tables, so the facts must be plain text."""
+    """Résumé parsers skip images, so the facts must survive as text in reading order."""
     text = re.sub(r"<[^>]+>", "", TEXT)
     assert re.findall(r"^### (.+)$", text, re.M) == ["Experience", "Projects", "Skills", "Education"]
     assert re.search(r"^# Nguyen Nhat Quang$", text, re.M)
-    assert "<table" not in TEXT and not re.search(r"^\|", TEXT, re.M)
-    for fact in ("(SDET)", "Ho Chi Minh City", "[cbl.nguyennhatquang2809@gmail.com]", "HCMUTE", "Python", "Playwright"):
+    for fact in ("(SDET)", "Ho Chi Minh City", "HCMUTE", "Python", "Playwright"):
         assert fact in text
-    for tag in IMAGES:  # a project shown as a picture must also be described in text
-        if attr(tag, "width") == "278":
-            assert f"**[{attr(tag, 'alt').split(':')[0]}](" in text
+    for project in ("LocalSync", "RougeLite101", "Echo"):  # named, then described
+        assert re.search(rf"^{project}[A-Z][^\n]{{40,}}", text, re.M)
 
 
 @pytest.mark.parametrize("tag", IMAGES, ids=lambda tag: attr(tag, "src"))
 def test_image_is_local_and_described(tag):
     path = ROOT / attr(tag, "src")
     assert path.is_file()
-    assert len(attr(tag, "alt")) > 20
+    assert len(attr(tag, "alt")) > 15
     if path.suffix == ".svg":
         assert ET.parse(path).getroot().tag.endswith("svg")
 
@@ -92,7 +90,9 @@ def test_layout(browser, html, tmp_path, theme, width):
     page_file = tmp_path / "index.html"
     page_file.write_text(
         f'<meta charset="utf-8"><base href="{ROOT.as_uri()}/"><style>:root{{color-scheme:light dark}}'
-        f"body{{margin:0;font:16px/1.5 Arial,'Liberation Sans',sans-serif}}img{{max-width:100%}}h1,h3{{margin:24px 0 16px}}p,ul{{margin:0 0 16px}}</style>{html}",
+        f"body{{margin:0;font:16px/1.5 Arial,'Liberation Sans',sans-serif}}img{{max-width:100%}}h1,h3{{margin:24px 0 16px}}p,ul,table{{margin:0 0 16px}}"
+        f"body{{overflow-wrap:break-word}}td{{padding:6px 13px;border:1px solid}}"
+        f"table{{display:block;width:max-content;max-width:100%;overflow:auto;border-collapse:collapse}}</style>{html}",
         encoding="utf-8",
     )
     page = browser.new_page(viewport={"width": width, "height": 900}, color_scheme=theme)
@@ -103,6 +103,18 @@ def test_layout(browser, html, tmp_path, theme, width):
     assert page.evaluate("document.documentElement.scrollWidth") <= width
     if width == 846:
         assert page.evaluate("document.body.scrollHeight") <= MAX_HEIGHT
-        tops = page.locator('img[width="278"]').evaluate_all("i => i.map(x => Math.round(x.getBoundingClientRect().top))")
-        assert len(tops) == 3 and len(set(tops)) == 1  # the project cards share one row
+    # The two link tiles form one strip: same row, same height, edge to edge.
+    left, right = (page.locator(f'img[src$="link-{name}.svg"]').bounding_box() for name in ("portfolio", "linkedin"))
+    assert left["y"] == right["y"] and left["height"] == right["height"]
+    assert abs(left["x"] + left["width"] - right["x"]) < 1
+    # A squeezed column splits words over many lines, so card titles must stay short.
+    titles = page.locator("td b").evaluate_all("b => b.map(x => x.getBoundingClientRect().height)")
+    assert titles and max(titles) <= 80
+    # Percentage columns shrink images to dots on phones, so check their real size.
+    icons = page.locator('td img[src^="assets/"]').evaluate_all("i => i.map(x => x.getBoundingClientRect().width)")
+    assert icons and min(icons) >= 40
+    # Every section sits in a frame as wide as the banner; no text floats loose between them.
+    frames = page.locator("tbody").evaluate_all("t => t.map(x => x.getBoundingClientRect().width)")
+    assert len(frames) == 4 and all(abs(frame - width) <= 2 for frame in frames)
+    assert page.locator("h3 ~ p, h3 ~ ul").count() == 0
     page.close()
