@@ -9,11 +9,11 @@
  ╚═════╝ ╚═╝  ╚═╝╚═╝ ╚═════╝ ╚═╝  ╚═╝   ╚═╝
 </pre>
 
-[![Typing SVG](https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=14&duration=3000&pause=1000&color=00D4FF&center=true&vCenter=true&width=560&lines=Software+Engineering+Student+%C2%B7+Full-Stack+Developer;building+backend+systems+with+ASP.NET+Core+%26+C%23+%F0%9F%9B%A0%EF%B8%8F;crafting+web+apps+with+React+%26+Node+%F0%9F%8C%90;developing+2D+games+in+Unity+%F0%9F%8E%AE)](https://git.io/typing-svg)
+[![Typing SVG](https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=14&duration=3000&pause=1000&color=00D4FF&center=true&vCenter=true&width=560&lines=Software+Engineering+Graduate+%C2%B7+Full-Stack+Developer;building+backend+systems+with+ASP.NET+Core+%26+C%23+%F0%9F%9B%A0%EF%B8%8F;crafting+web+apps+with+React+%26+Node+%F0%9F%8C%90;developing+2D+games+in+Unity+%F0%9F%8E%AE)](https://git.io/typing-svg)
 
 <br>
 
-Software Engineering student at [HCMUTE](https://hcmute.edu.vn/) in Ho Chi Minh City. &nbsp;I build backend systems and full-stack web applications using C#, ASP.NET Core, React, and SQL. &nbsp;Interested in API development, real-time systems, and maintainable software architecture.
+Software Engineering graduate of [HCMUTE](https://hcmute.edu.vn/), based in Ho Chi Minh City. &nbsp;I build backend systems and full-stack web applications using C#, ASP.NET Core, React, and SQL. &nbsp;Interested in API development, real-time systems, and maintainable software architecture.
 
 <br>
 
@@ -31,7 +31,7 @@ Software Engineering student at [HCMUTE](https://hcmute.edu.vn/) in Ho Chi Minh 
 name: Nguyen Nhat Quang
 alias: Bright
 location: Ho Chi Minh City, Vietnam
-education: Software Engineering @ HCMUTE (Dec 2022 – Dec 2026)
+education: Software Engineering @ HCMUTE (graduated Dec 2026)
 
 currently:
   - crafting 2D top-down games in Unity
@@ -131,7 +131,7 @@ interests:
   <tr>
     <td valign="top" width="50%">
 
-**[LocalSync](https://github.com/Bright-04/localsync_file_transfer)** — LAN File Transfer Platform<br>
+**[LocalSync](https://github.com/Bright-04/LocalSync)** — LAN File Transfer Platform<br>
 *C#, ASP.NET Core, React, SignalR, SQLite, Docker* | Dec 2025 – Present
 
 - Full-stack LAN file transfer application enabling real-time device discovery and peer-to-peer file transfers
@@ -160,6 +160,16 @@ interests:
 - Developed gameplay systems using C# and object-oriented design patterns
 - Implemented prototype difficulty scaling system that dynamically adjusts enemy parameters based on player performance
 - Structured data pipelines using Unity ScriptableObjects to separate configuration from execution logic
+
+</td>
+    <td valign="top" width="50%">
+
+**[Echo](https://github.com/Bright-04/Echo)** — Discord-Style Chat Platform<br>
+*TypeScript, NestJS, Next.js, PostgreSQL, Prisma, Socket.IO, Docker* | Aug 2025 – Sep 2026
+
+- Full-stack chat application with servers, channels, invites, and role-based access control
+- Built real-time messaging, presence, and typing indicators with Socket.IO, plus experimental peer-to-peer voice and video
+- Containerized the stack with Docker Compose and set up CI for linting, type checks, backend tests, and image builds
 
 </td>
   </tr>
