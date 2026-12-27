@@ -13,7 +13,7 @@
 <td colspan="2" width="846"><b>Software Development Engineer in Test</b>, multi-market consumer platform</td>
 </tr>
 <tr>
-<td width="48"><img src="assets/icon-frameworks.svg" width="48" alt="Icon: two passing tests and one failure"></td>
+<td width="75"><img src="assets/icon-frameworks.svg" width="48" alt="Icon: two passing tests and one failure"></td>
 <td><b>Three test frameworks</b><br>Owned end to end: API in pytest, mobile in Appium, web in Playwright.</td>
 </tr>
 <tr>
@@ -41,7 +41,7 @@
 
 <table>
 <tr>
-<td width="120"><a href="https://github.com/Bright-04/LocalSync"><img src="assets/localsync.svg" width="120" alt="LocalSync: file blocks moving between two devices"></a></td>
+<td width="147"><a href="https://github.com/Bright-04/LocalSync"><img src="assets/localsync.svg" width="120" alt="LocalSync: file blocks moving between two devices"></a></td>
 <td><b><a href="https://github.com/Bright-04/LocalSync">LocalSync</a></b><br>Peer-to-peer file transfer over a LAN, no cloud or account. In development.<br><code>C#</code> <code>.NET 10</code> <code>React</code></td>
 </tr>
 <tr>
@@ -65,8 +65,8 @@
 
 <table>
 <tr>
-<td width="120"><b>Testing</b></td>
-<td width="700"><code>pytest</code> <code>Playwright</code> <code>Appium</code> <code>Selenium</code> <code>Locust</code> <code>BrowserStack</code> <code>Postman</code></td>
+<td width="147"><b>Testing</b></td>
+<td width="699"><code>pytest</code> <code>Playwright</code> <code>Appium</code> <code>Selenium</code> <code>Locust</code> <code>BrowserStack</code> <code>Postman</code></td>
 </tr>
 <tr>
 <td><b>Languages</b></td>
@@ -89,7 +89,7 @@
 <td colspan="2" width="846"><b>HCMC University of Technology and Education (HCMUTE)</b>, Dec 2022 – Dec 2026</td>
 </tr>
 <tr>
-<td width="48"><img src="assets/icon-degree.svg" width="48" alt="Icon: a graduation cap with a red tassel"></td>
+<td width="75"><img src="assets/icon-degree.svg" width="48" alt="Icon: a graduation cap with a red tassel"></td>
 <td><b>Software Engineering</b><br>Graduated with a playable game as my thesis, <a href="https://github.com/Bright-04/RougeLite101">RougeLite101</a>.</td>
 </tr>
 </table>
