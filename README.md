@@ -2,41 +2,94 @@
 
 # Nguyen Nhat Quang
 
-**Software Development Engineer in Test (SDET)** in Ho Chi Minh City, Vietnam. Python, TypeScript and C#.
+**Software Development Engineer in Test (SDET)** in Ho Chi Minh City, Vietnam
 
-[cbl.nguyennhatquang2809@gmail.com](mailto:cbl.nguyennhatquang2809@gmail.com) | [LinkedIn](https://www.linkedin.com/in/nhatquang2809) | [Portfolio](https://bright04.dpdns.org)<br>
-[![README tests](https://github.com/Bright-04/Bright-04/actions/workflows/readme.yml/badge.svg)](https://github.com/Bright-04/Bright-04/actions/workflows/readme.yml) Yes, this README has [its own test suite](tests/test_readme.py).
+<a href="https://bright04.dpdns.org"><img src="assets/link-portfolio.svg" width="50%" align="top" alt="Portfolio: bright04.dpdns.org"></a><a href="https://www.linkedin.com/in/nhatquang2809"><img src="assets/link-linkedin.svg" width="50%" align="top" alt="LinkedIn: Nguyen Nhat Quang"></a>
 
 ### Experience
 
-**Software Development Engineer in Test**, multi-market consumer platform
-
-- Owned **three test automation frameworks** end to end: API (pytest), mobile (Appium) and web (Playwright).
-- Built a **real-device farm** of Android phones and iPhones, wired into GitLab CI as a drop-in for cloud devices.
-- Automated **financial report reconciliation**, and ran event-day **load tests** with Locust on Kubernetes.
-- Built **CI failure-triage** tooling, and extended an **AI QA agent** with privacy and security guardrails.
-
-**AWS Cloud Trainee**, Ho Chi Minh City, Apr 2025 – Aug 2025
-
-- Built serverless REST APIs with Lambda, API Gateway and DynamoDB, and helped set up [Terraform](https://github.com/Bright-04/terraform-atlantis-workshop).
+<table>
+<tr>
+<td colspan="2" width="846"><b>Software Development Engineer in Test</b>, multi-market consumer platform</td>
+</tr>
+<tr>
+<td width="48"><img src="assets/icon-frameworks.svg" width="48" alt="Icon: two passing tests and one failure"></td>
+<td><b>Three test frameworks</b><br>Owned end to end: API in pytest, mobile in Appium, web in Playwright.</td>
+</tr>
+<tr>
+<td><img src="assets/icon-devices.svg" width="48" alt="Icon: a rack of phones, one failing"></td>
+<td><b>A real-device farm</b><br>Android phones and iPhones, wired into GitLab CI as a drop-in for cloud devices.</td>
+</tr>
+<tr>
+<td><img src="assets/icon-load.svg" width="48" alt="Icon: a traffic spike in a bar chart"></td>
+<td><b>Load tests and report checks</b><br>Event-day load with Locust on Kubernetes, and automated financial report reconciliation.</td>
+</tr>
+<tr>
+<td><img src="assets/icon-triage.svg" width="48" alt="Icon: one failure singled out of nine"></td>
+<td><b>CI triage and an AI QA agent</b><br>Tooling that sorts CI failures, and an agent extended with privacy and security guardrails.</td>
+</tr>
+<tr>
+<td colspan="2" width="846"><b>AWS Cloud Trainee</b>, Ho Chi Minh City, Apr 2025 – Aug 2025</td>
+</tr>
+<tr>
+<td><img src="assets/icon-cloud.svg" width="48" alt="Icon: a cloud with one service inside"></td>
+<td><b>Hands-on cloud training</b><br>Practised serverless REST APIs with Lambda, API Gateway and DynamoDB, and <a href="https://github.com/Bright-04/terraform-atlantis-workshop">taught myself Terraform</a>.</td>
+</tr>
+</table>
 
 ### Projects
 
-<a href="https://github.com/Bright-04/LocalSync"><img src="assets/localsync.svg" width="278" alt="LocalSync: file blocks moving between two devices"></a>
-<a href="https://github.com/Bright-04/RougeLite101"><img src="assets/rougelite101.png" width="278" alt="RougeLite101: the player fighting slimes and beetles"></a>
-<a href="https://github.com/Bright-04/Echo"><img src="assets/echo.svg" width="278" alt="Echo: a chat bubble repeating into the distance"></a>
-
-- **[LocalSync](https://github.com/Bright-04/LocalSync)**: peer-to-peer file transfer over a LAN, no cloud or account. In development. C#, .NET 10, React.
-- **[RougeLite101](https://github.com/Bright-04/RougeLite101)**: my thesis, a playable roguelite with procedural dungeons and combat telemetry. C#, Unity.
-- **[Echo](https://github.com/Bright-04/Echo)**: real-time chat with channels, roles, invites and presence. TypeScript, NestJS, Next.js, PostgreSQL, Socket.IO.
+<table>
+<tr>
+<td width="120"><a href="https://github.com/Bright-04/LocalSync"><img src="assets/localsync.svg" width="120" alt="LocalSync: file blocks moving between two devices"></a></td>
+<td><b><a href="https://github.com/Bright-04/LocalSync">LocalSync</a></b><br>Peer-to-peer file transfer over a LAN, no cloud or account. In development.<br><code>C#</code> <code>.NET 10</code> <code>React</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/Bright-04/RougeLite101"><img src="assets/rougelite101.png" width="120" alt="RougeLite101: the player fighting slimes and beetles"></a></td>
+<td><b><a href="https://github.com/Bright-04/RougeLite101">RougeLite101</a></b><br>My thesis, a playable roguelite with procedural dungeons and combat telemetry.<br><code>C#</code> <code>Unity</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/Bright-04/Echo"><img src="assets/echo.svg" width="120" alt="Echo: a chat bubble repeating into the distance"></a></td>
+<td><b><a href="https://github.com/Bright-04/Echo">Echo</a></b><br>Real-time chat with channels, roles, invites and presence.<br><code>TypeScript</code> <code>NestJS</code> <code>Next.js</code> <code>PostgreSQL</code> <code>Socket.IO</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/Bright-04/Bright-04/blob/main/tests/test_readme.py"><img src="assets/readme.svg" width="120" alt="This README: a page with every line ticked"></a></td>
+<td><b><a href="https://github.com/Bright-04/Bright-04/blob/main/tests/test_readme.py">This README</a></b> <a href="https://github.com/Bright-04/Bright-04/actions/workflows/readme.yml"><img src="https://github.com/Bright-04/Bright-04/actions/workflows/readme.yml/badge.svg" align="top" alt="README tests status"></a><br>Has its own test suite for links, images, text and layout, run on every push.<br><code>Python</code> <code>pytest</code> <code>Playwright</code> <code>GitHub Actions</code></td>
+</tr>
+<tr>
+<td colspan="2" width="846">Case studies on my portfolio: <a href="https://bright04.dpdns.org/work/localsync">LocalSync</a>, <a href="https://bright04.dpdns.org/work/roguelite">RougeLite101</a> and <a href="https://bright04.dpdns.org/work/vinabooking">Vinabooking</a></td>
+</tr>
+</table>
 
 ### Skills
 
-**Testing:** pytest, Playwright, Appium, Selenium, Locust, BrowserStack, Postman<br>
-**Languages:** Python, TypeScript, JavaScript, C#, SQL<br>
-**Backend:** ASP.NET Core, Node.js, NestJS, PostgreSQL, MySQL, Redis<br>
-**DevOps:** GitLab CI, GitHub Actions, Docker, Kubernetes, Helm, AWS, Terraform
+<table>
+<tr>
+<td width="120"><b>Testing</b></td>
+<td width="700"><code>pytest</code> <code>Playwright</code> <code>Appium</code> <code>Selenium</code> <code>Locust</code> <code>BrowserStack</code> <code>Postman</code></td>
+</tr>
+<tr>
+<td><b>Languages</b></td>
+<td><code>Python</code> <code>TypeScript</code> <code>JavaScript</code> <code>C#</code> <code>SQL</code></td>
+</tr>
+<tr>
+<td><b>Backend</b></td>
+<td><code>ASP.NET Core</code> <code>Node.js</code> <code>NestJS</code> <code>PostgreSQL</code> <code>MySQL</code> <code>Redis</code></td>
+</tr>
+<tr>
+<td><b>DevOps</b></td>
+<td><code>GitLab CI</code> <code>GitHub Actions</code> <code>Docker</code> <code>Kubernetes</code> <code>Helm</code> <code>AWS</code> <code>Terraform</code></td>
+</tr>
+</table>
 
 ### Education
 
-**Software Engineering**, HCMC University of Technology and Education (HCMUTE), Dec 2022 – Dec 2026
+<table>
+<tr>
+<td colspan="2" width="846"><b>HCMC University of Technology and Education (HCMUTE)</b>, Dec 2022 – Dec 2026</td>
+</tr>
+<tr>
+<td width="48"><img src="assets/icon-degree.svg" width="48" alt="Icon: a graduation cap with a red tassel"></td>
+<td><b>Software Engineering</b><br>Graduated with a playable game as my thesis, <a href="https://github.com/Bright-04/RougeLite101">RougeLite101</a>.</td>
+</tr>
+</table>
