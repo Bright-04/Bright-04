@@ -89,7 +89,7 @@ def browser():
 def test_layout(browser, html, tmp_path, theme, width):
     page_file = tmp_path / "index.html"
     page_file.write_text(
-        f'<meta charset="utf-8"><base href="{ROOT.as_uri()}/"><style>:root{{color-scheme:light dark}}'
+        f'<meta charset="utf-8"><base href="{ROOT.as_uri()}/"><style>:root{{color-scheme:light dark}}*{{box-sizing:border-box}}'
         f"body{{margin:0;font:16px/1.5 Arial,'Liberation Sans',sans-serif}}img{{max-width:100%}}h1,h3{{margin:24px 0 16px}}p,ul,table{{margin:0 0 16px}}"
         f"body{{overflow-wrap:break-word}}td{{padding:6px 13px;border:1px solid}}"
         f"table{{display:block;width:max-content;max-width:100%;overflow:auto;border-collapse:collapse}}</style>{html}",
