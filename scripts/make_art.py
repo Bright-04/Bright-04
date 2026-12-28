@@ -42,7 +42,7 @@ def cross(cx, cy, s):
 W, H, M = 1692, 530, 76; S = W // 2; T = 11.0; C = 30; Y = 410; N = 6; BAD = 3
 pc = lambda t: f'{t / T * 100:.2f}%'
 b = rect(0, 0, S, H, PAPER) + rect(S, 0, S, H, INK)
-lines = ['I build', 'backends', 'and then try', 'to break them']
+lines = ['I build', 'systems that', 'catch bugs', 'before users do']
 size = min((S - 2 * M) / width(l, 1, 800, -.035) for l in lines)
 for i in (0, 1):
     b += text(lines[i], M - 6, 158 + i * size * .98, size, INK, 800, -.035) + text(lines[i + 2], S + M - 6, 158 + i * size * .98, size, PAPER, 800, -.035)
@@ -72,7 +72,7 @@ fade('tz', 8.4, END); top += tick(bx + 33, Y + 4, 16, extra='class="tz" style="o
 b += f'<g clip-path="url(#l)">{left}</g><g clip-path="url(#r)">{right}</g>{top}'
 b += f'<path d="M{S} 2H2V{H-2}H{S}" fill="none" stroke="{INK}" stroke-width="4"/><path d="M{S} 2H{W-2}V{H-2}H{S}" fill="none" stroke="{DIM}" stroke-width="4"/>'
 style = f'<defs><clipPath id="l"><path d="M0 0H{S}V{H}H0z"/></clipPath><clipPath id="r"><path d="M{S} 0H{W}V{H}H{S}z"/></clipPath></defs><style>@media (prefers-reduced-motion:no-preference){{{"".join(css)}}}</style>'
-save('hero.svg', W, H, b, 'I build backends and then try to break them', style)
+save('hero.svg', W, H, b, 'I build systems that catch bugs before users do', style)
 
 # ---------- project cards ----------
 CW, CH = 556, 300

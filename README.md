@@ -1,4 +1,4 @@
-<img src="assets/hero.svg" width="100%" alt="I build backends and then try to break them. Test jobs run across a rack of phones, one fails, and the fix passes.">
+<img src="assets/hero.svg" width="100%" alt="I build systems that catch bugs before users do. Test jobs run across a rack of phones, one fails, and the fix passes.">
 
 # Nguyen Nhat Quang
 
@@ -42,7 +42,7 @@
 <table>
 <tr>
 <td width="147"><a href="https://github.com/Bright-04/LocalSync"><img src="assets/localsync.svg" width="120" alt="LocalSync: file blocks moving between two devices"></a></td>
-<td><b><a href="https://github.com/Bright-04/LocalSync">LocalSync</a></b><br>Peer-to-peer file transfer over a LAN, no cloud or account. In development.<br><code>C#</code> <code>.NET 10</code> <code>React</code></td>
+<td><b><a href="https://github.com/Bright-04/LocalSync">LocalSync</a></b><br>Sends files directly between browsers, with no install or account. Every release must pass browser tests in Chromium and Firefox. <a href="https://localsync.pages.dev">Open the app</a><br><code>TypeScript</code> <code>React</code> <code>WebRTC</code> <code>Cloudflare</code> <code>Playwright</code></td>
 </tr>
 <tr>
 <td><a href="https://github.com/Bright-04/RougeLite101"><img src="assets/rougelite101.png" width="120" alt="RougeLite101: the player fighting slimes and beetles"></a></td>
