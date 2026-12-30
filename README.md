@@ -41,16 +41,16 @@
 
 <table>
 <tr>
-<td width="147"><a href="https://github.com/Bright-04/LocalSync"><img src="assets/localsync.svg" width="120" alt="LocalSync: file blocks moving between two devices"></a></td>
+<td width="147"><a href="https://github.com/Bright-04/Echo"><img src="assets/echo.svg" width="120" alt="Echo: a chat bubble repeating into the distance"></a></td>
+<td><b><a href="https://github.com/Bright-04/Echo">Echo</a></b><br>Real-time chat. Its release gate caught 12 of 17 planted bugs, now all 17. <a href="https://echo-tests.localsync-worker.workers.dev">Test dashboard</a><br><code>TypeScript</code> <code>NestJS</code> <code>Next.js</code> <code>PostgreSQL</code> <code>Playwright</code> <code>Locust</code> <code>Cloudflare</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/Bright-04/LocalSync"><img src="assets/localsync.svg" width="120" alt="LocalSync: file blocks moving between two devices"></a></td>
 <td><b><a href="https://github.com/Bright-04/LocalSync">LocalSync</a></b><br>Sends files directly between browsers, with no install or account. Every release must pass browser tests in Chromium and Firefox. <a href="https://localsync.pages.dev">Open the app</a><br><code>TypeScript</code> <code>React</code> <code>WebRTC</code> <code>Cloudflare</code> <code>Playwright</code></td>
 </tr>
 <tr>
 <td><a href="https://github.com/Bright-04/RougeLite101"><img src="assets/rougelite101.png" width="120" alt="RougeLite101: the player fighting slimes and beetles"></a></td>
 <td><b><a href="https://github.com/Bright-04/RougeLite101">RougeLite101</a></b><br>My thesis, a playable roguelite with procedural dungeons and combat telemetry.<br><code>C#</code> <code>Unity</code></td>
-</tr>
-<tr>
-<td><a href="https://github.com/Bright-04/Echo"><img src="assets/echo.svg" width="120" alt="Echo: a chat bubble repeating into the distance"></a></td>
-<td><b><a href="https://github.com/Bright-04/Echo">Echo</a></b><br>Real-time chat with channels, roles, invites and presence.<br><code>TypeScript</code> <code>NestJS</code> <code>Next.js</code> <code>PostgreSQL</code> <code>Socket.IO</code></td>
 </tr>
 <tr>
 <td><a href="https://github.com/Bright-04/Bright-04/blob/main/tests/test_readme.py"><img src="assets/readme.svg" width="120" alt="This README: a page with every line ticked"></a></td>
