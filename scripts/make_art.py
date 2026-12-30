@@ -85,8 +85,8 @@ for ox, on, off, full in ((32, '#dedede', INK, 9), (356, INK, '#efefef', 6)):
     for k in range(16): a += rect(ox + 16 + k % 4 * 36, 46 + k // 4 * 36, 28, 28, on if k < full else off)
 for i in range(3): a += rect(218 + i * 46, 100, 28, 28, RED if i == 1 else INK)
 card('localsync.svg', 'LocalSync', a, False)
-im = Image.open(gamep).convert('RGB').crop((350, 368, 780, 532)).resize((1290, 492), Image.NEAREST); bio = io.BytesIO(); im.save(bio, 'PNG')
-a = f'<image href="data:image/png;base64,{base64.b64encode(bio.getvalue()).decode()}" width="{CW}" height="{CW*164/430:.1f}" style="image-rendering:pixelated"/>'
+im = Image.open(gamep).convert('RGB').crop((200, 140, 1060, 468)).resize((1112, 424), Image.LANCZOS); bio = io.BytesIO(); im.save(bio, 'PNG')
+a = f'<image href="data:image/png;base64,{base64.b64encode(bio.getvalue()).decode()}" width="{CW}" height="212" preserveAspectRatio="xMidYMid slice"/>'
 card('rougelite101.src.svg', 'RougeLite101', a, True)
 def bubble(x, y, w, h, fill, st):
     return f'<path d="M{x} {y}h{w}v{h}h-{w-76}l-38 36v-36h-38z" fill="{fill}" stroke="{st}" stroke-width="5"/>'
@@ -94,6 +94,24 @@ a = ''
 for i, g in enumerate(('#dcdcdc', '#b0b0b0', '#6e6e6e', INK)): a += bubble(278 - i * 58, 28 + i * 8, 246 - i * 10, 146 - i * 11, PAPER, g)
 a += bubble(34, 66, 216, 92, RED, RED) + ''.join(rect(86 + i * 45, 101, 22, 22, PAPER) for i in range(3))
 card('echo.svg', 'Echo', a, False)
+
+# GitMD: the source and the rendered page, and an equals sign between them
+a = rect(32, 30, 196, 168, 'none', INK, 5) + rect(328, 30, 196, 168, 'none', INK, 5) + ''.join(rect(254, 94 + i * 28, 48, 14, RED) for i in range(2))
+a += text('#', 48, 84, 52, '#8a8a8a', 800) + rect(96, 60, 90, 14, '#8a8a8a') + rect(346, 50, 132, 28, INK)
+for ox, col in ((50, '#8a8a8a'), (346, INK)): a += ''.join(rect(ox + (16 if i == 1 else 0), 100 + i * 28, w, 12, col if i != 1 else (col if ox == 50 else RED)) for i, w in enumerate((158, 120, 104)))
+a += text('>', 48, 142, 24, '#8a8a8a', 800) + rect(346, 122, 6, 24, RED)
+card('gitmd.svg', 'GitMD', a, False)
+
+# Battleship AI: brighter squares are likelier targets, the red ones were hit
+a = ''
+hits = [(5, 2), (6, 2), (7, 2)]; misses = [(1, 1), (3, 3), (10, 0), (12, 3), (9, 4), (2, 4)]
+for c in range(14):
+    for r in range(5):
+        d = min(abs(c - x) + abs(r - y) for x, y in hits); x, y = 28 + c * 36, 26 + r * 36
+        if (c, r) in hits: a += rect(x, y, 30, 30, RED) + f'<path d="M{x+8} {y+8}l14 14m0 -14l-14 14" fill="none" stroke="{PAPER}" stroke-width="5"/>'
+        elif (c, r) in misses: a += rect(x, y, 30, 30, '#1f1f1f') + rect(x + 11, y + 11, 8, 8, PAPER)
+        else: a += rect(x, y, 30, 30, {1: '#e8e8e8', 2: '#9a9a9a', 3: '#5c5c5c'}.get(d, '#2b2b2b'))
+card('battleship.svg', 'Battleship AI', a, True)
 
 a = rect(196, 24, 164, 178, 'none', INK, 5) + rect(218, 46, 120, 30, INK)
 for i, wd in enumerate((66, 80, 54)):

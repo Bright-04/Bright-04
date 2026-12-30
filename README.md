@@ -41,23 +41,31 @@
 
 <table>
 <tr>
-<td width="147"><a href="https://github.com/Bright-04/Echo"><img src="assets/echo.svg" width="120" alt="Echo: a chat bubble repeating into the distance"></a></td>
-<td><b><a href="https://github.com/Bright-04/Echo">Echo</a></b><br>Real-time chat. Its release gate caught 12 of 17 planted bugs, now all 17. <a href="https://echo-tests.localsync-worker.workers.dev">Test dashboard</a><br><code>TypeScript</code> <code>NestJS</code> <code>Next.js</code> <code>PostgreSQL</code> <code>Playwright</code> <code>Locust</code> <code>Cloudflare</code></td>
+<td width="147"><a href="https://github.com/Bright-04/RougeLite101"><img src="assets/rougelite101.png" width="120" alt="RougeLite101: the player casting Frost Nova between a skeleton mage and a warrior"></a></td>
+<td><b><a href="https://github.com/Bright-04/RougeLite101">RougeLite101</a></b><br>A roguelite that adapts to how you fight. Began as a thesis by three. <a href="https://github.com/Bright-04/RougeLite101/releases/latest">Download</a><br><code>C#</code> <code>Unity</code> <code>GitHub Actions</code></td>
 </tr>
 <tr>
 <td><a href="https://github.com/Bright-04/LocalSync"><img src="assets/localsync.svg" width="120" alt="LocalSync: file blocks moving between two devices"></a></td>
 <td><b><a href="https://github.com/Bright-04/LocalSync">LocalSync</a></b><br>Sends files directly between browsers, with no install or account. Every release must pass browser tests in Chromium and Firefox. <a href="https://localsync.pages.dev">Open the app</a><br><code>TypeScript</code> <code>React</code> <code>WebRTC</code> <code>Cloudflare</code> <code>Playwright</code></td>
 </tr>
 <tr>
-<td><a href="https://github.com/Bright-04/RougeLite101"><img src="assets/rougelite101.png" width="120" alt="RougeLite101: the player fighting slimes and beetles"></a></td>
-<td><b><a href="https://github.com/Bright-04/RougeLite101">RougeLite101</a></b><br>My thesis, a playable roguelite with procedural dungeons and combat telemetry.<br><code>C#</code> <code>Unity</code></td>
+<td><a href="https://github.com/Bright-04/Echo"><img src="assets/echo.svg" width="120" alt="Echo: a chat bubble repeating into the distance"></a></td>
+<td><b><a href="https://github.com/Bright-04/Echo">Echo</a></b><br>Real-time chat. Its release gate caught 12 of 17 planted bugs, now all 17. <a href="https://echo-tests.localsync-worker.workers.dev">Test dashboard</a><br><code>TypeScript</code> <code>NestJS</code> <code>Next.js</code> <code>PostgreSQL</code> <code>Playwright</code> <code>Locust</code> <code>Cloudflare</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/Bright-04/battleshipAI"><img src="assets/battleship.svg" width="120" alt="Battleship AI: a board where likelier targets are brighter and three hits are red"></a></td>
+<td><b><a href="https://github.com/Bright-04/battleshipAI">Battleship AI</a></b><br>Two AIs you can watch think. Began as a class project by three. <a href="https://battleship-ai.pages.dev">Play</a><br><code>TypeScript</code> <code>React</code> <code>Tauri</code> <code>Vitest</code> <code>Playwright</code> <code>Cloudflare</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/Bright-04/GitMD"><img src="assets/gitmd.svg" width="120" alt="GitMD: Markdown source and the rendered page, with an equals sign between"></a></td>
+<td><b><a href="https://github.com/Bright-04/GitMD">GitMD</a></b><br>A Markdown editor whose preview is tested against GitHub's own renderer. <a href="https://gitmd-app.pages.dev">Open the app</a><br><code>TypeScript</code> <code>Vite</code> <code>Vitest</code> <code>Playwright</code> <code>Cloudflare</code></td>
 </tr>
 <tr>
 <td><a href="https://github.com/Bright-04/Bright-04/blob/main/tests/test_readme.py"><img src="assets/readme.svg" width="120" alt="This README: a page with every line ticked"></a></td>
 <td><b><a href="https://github.com/Bright-04/Bright-04/blob/main/tests/test_readme.py">This README</a></b> <a href="https://github.com/Bright-04/Bright-04/actions/workflows/readme.yml"><img src="https://github.com/Bright-04/Bright-04/actions/workflows/readme.yml/badge.svg" align="top" alt="README tests status"></a><br>Has its own test suite for links, images, text and layout, run on every push.<br><code>Python</code> <code>pytest</code> <code>Playwright</code> <code>GitHub Actions</code></td>
 </tr>
 <tr>
-<td colspan="2" width="846">Case studies on my portfolio: <a href="https://bright04.dpdns.org/work/localsync">LocalSync</a>, <a href="https://bright04.dpdns.org/work/roguelite">RougeLite101</a> and <a href="https://bright04.dpdns.org/work/vinabooking">Vinabooking</a></td>
+<td colspan="2" width="846">Case studies of the first five are on <a href="https://bright04.dpdns.org/#work">my portfolio</a></td>
 </tr>
 </table>
 

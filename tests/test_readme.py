@@ -16,7 +16,7 @@ README = Path(os.environ.get("README_PATH", ROOT / "README.md"))
 TEXT = README.read_text(encoding="utf-8")
 LINKS = sorted(set(re.findall(r'(?:\]\(|href=")(https?://[^)"]+)', TEXT)))
 IMAGES = [tag for tag in re.findall(r"<img\b[^>]*>", TEXT) if 'src="assets/' in tag]  # the badge is remote
-MAX_HEIGHT = 1750  # px at GitHub's README width: keeps the page compact
+MAX_HEIGHT = 1950  # px at GitHub's README width: keeps the page compact
 BOT_BLOCKED = {"www.linkedin.com": 999}  # answers 999 to every automated request
 
 
@@ -52,7 +52,7 @@ def test_ats_can_read_it_without_images():
     assert re.search(r"^# Nguyen Nhat Quang$", text, re.M)
     for fact in ("(SDET)", "Ho Chi Minh City", "HCMUTE", "Python", "Playwright"):
         assert fact in text
-    for project in ("LocalSync", "RougeLite101", "Echo"):  # named, then described
+    for project in ("Echo", "LocalSync", "GitMD", "Battleship AI", "RougeLite101"):  # named, then described
         assert re.search(rf"^{project}[A-Z][^\n]{{40,}}", text, re.M)
 
 
